@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RFQ Monitoring</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">RFQ</span>
+      <span class="brand-text">Monitoring</span>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-view="board">Board</button>
+      <button class="nav-item" data-view="table">All Requests</button>
+    </nav>
+    <div class="sidebar-foot">
+      <button id="addBtn" class="btn-primary">+ New RFQ</button>
+      <div class="io-row">
+        <button id="exportBtn" class="btn-ghost">Export CSV</button>
+        <label class="btn-ghost file-btn">
+          Import
+          <input type="file" id="importFile" accept=".csv,.json" hidden>
+        </label>
+      </div>
+      <p class="tagline">Data stored in your browser only.</p>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+
+    <header class="topbar">
+      <div class="search-wrap">
+        <input id="searchInput" type="text" placeholder="Search subject, requestor, K2 no...">
+      </div>
+      <div class="filters">
+        <select id="filterPlant"><option value="">All Plants</option></select>
+        <select id="filterType"><option value="">All Types</option></select>
+        <select id="filterUrgent"><option value="">Normal &amp; Urgent</option></select>
+      </div>
+    </header>
+
+    <!-- Summary cards -->
+    <section class="stats" id="statsRow"></section>
+
+    <!-- Board view -->
+    <section id="boardView" class="board"></section>
+
+    <!-- Table view -->
+    <section id="tableView" class="table-wrap hidden">
+      <table id="rfqTable">
+        <thead>
+          <tr>
+            <th data-key="No">No.</th>
+            <th data-key="K2No">K2 No.</th>
+            <th data-key="Plant">Plant</th>
+            <th data-key="Department">Department</th>
+            <th data-key="Subject">Subject</th>
+            <th data-key="Requestor">Requestor</th>
+            <th data-key="StartDate">Start</th>
+            <th data-key="Deadline">Deadline</th>
+            <th data-key="Status">Status</th>
+            <th data-key="Urgent">Urgent</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+      <p id="emptyState" class="empty hidden">No RFQs match your filters.</p>
+    </section>
+
+  </main>
+</div>
+
+<!-- Detail / Edit Modal -->
+<div id="modalOverlay" class="modal-overlay hidden">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="modalTitle">RFQ Detail</h2>
+      <button id="modalClose" class="icon-btn">&times;</button>
+    </div>
+    <form id="rfqForm" class="modal-body">
+      <input type="hidden" id="f_id">
+      <div class="grid2">
+        <label>K2 No.<input id="f_K2No" type="text"></label>
+        <label>Plant<input id="f_Plant" type="text"></label>
+        <label>Department<input id="f_Department" type="text"></label>
+        <label>Requestor<input id="f_Requestor" type="text"></label>
+      </div>
+      <label class="full">Subject<textarea id="f_Subject" rows="2"></textarea></label>
+      <label class="full">Objective<input id="f_Objective" type="text"></label>
+      <div class="grid2">
+        <label>Req. RFQ Type<input id="f_ReqType" type="text"></label>
+        <label>Type<input id="f_Type" type="text"></label>
+        <label>Start Date<input id="f_StartDate" type="date"></label>
+        <label>Deadline<input id="f_Deadline" type="date"></label>
+        <label>Status
+          <select id="f_Status">
+            <option>On plan</option>
+            <option>Warning</option>
+            <option>Delay</option>
+            <option>Finished</option>
+            <option>Decline</option>
+          </select>
+        </label>
+        <label>Urgent
+          <select id="f_Urgent">
+            <option>Normal</option>
+            <option>Urgent</option>
+          </select>
+        </label>
+        <label>Responsible<input id="f_Responsible" type="text"></label>
+        <label>Finish Date<input id="f_FinishDate" type="date"></label>
+      </div>
+      <label class="full">Activity / Notes<textarea id="f_Activity" rows="2"></textarea></label>
+      <label class="full">Result<input id="f_Result" type="text"></label>
+
+      <div class="modal-actions">
+        <button type="button" id="deleteBtn" class="btn-danger">Delete</button>
+        <div class="spacer"></div>
+        <button type="button" id="cancelBtn" class="btn-ghost">Cancel</button>
+        <button type="submit" class="btn-primary">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
